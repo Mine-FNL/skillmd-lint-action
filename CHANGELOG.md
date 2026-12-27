@@ -12,10 +12,11 @@ All notable changes to `skillmd-lint-action` are recorded here.
   macOS/ARM64 binaries rather than Docker images.
 - The fixture job no longer runs the action through `uses: ./`: Docker container
   actions cannot execute on macOS runners. It invokes `entrypoint.sh` directly
-  with the same argument vector `action.yml` builds, on Python 3.12 from
-  `actions/setup-python`. Consequences: the workflow is renamed `build` →
-  `test`, and the Docker image is no longer built in CI — `hadolint` still
-  lints the Dockerfile.
+  with the same argument vector `action.yml` builds, on a Python 3.12 venv made
+  from a local interpreter — `actions/setup-python` needs a writable
+  `/Users/runner/hostedtoolcache`, which this runner does not provide.
+  Consequences: the workflow is renamed `build` → `test`, and the Docker image is
+  no longer built in CI — `hadolint` still lints the Dockerfile.
 
 ### Fixed
 
