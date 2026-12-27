@@ -1,4 +1,4 @@
-name: build
+name: test
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
 
 jobs:
   action:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, macOS, ARM64, skillmd-action-ci]
     strategy:
       fail-fast: false
       matrix:
@@ -15,13 +15,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Run action against ${{ matrix.fixture }} fixture
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Docker container actions cannot execute on macOS runners, so the action
+      # is exercised by invoking entrypoint.sh with the same argument vector
+      # action.yml builds. GITHUB_WORKSPACE / GITHUB_OUTPUT / GITHUB_STEP_SUMMARY
+      # come from the runner, so the step outputs below work unchanged.
+      - name: Run action entrypoint against ${{ matrix.fixture }} fixture
         id: lint
         continue-on-error: ${{ matrix.fixture == 'invalid' }}
-        uses: ./
-        with:
-          path: tests/fixtures/${{ matrix.fixture }}/SKILL.md
-          version: "1.4.0"
+        run: |
+          bash entrypoint.sh \
+            --path="tests/fixtures/${{ matrix.fixture }}/SKILL.md" \
+            --strict-input=false \
+            --fail-on-warnings-input=false \
+            --version-input=1.4.0 \
+            --extra-args-input= \
+            --index-url-input=
 
       - name: Assert action outputs
         env:
