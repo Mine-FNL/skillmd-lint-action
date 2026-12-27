@@ -2,6 +2,31 @@
 
 All notable changes to `skillmd-lint-action` are recorded here.
 
+## [Unreleased]
+
+### Changed
+
+- CI runs on the repo-scoped self-hosted macOS runner (`self-hosted`, `macOS`,
+  `ARM64`, `skillmd-action-ci`) instead of `ubuntu-latest`. `shellcheck`,
+  `actionlint`, and `hadolint` now run from pinned, SHA-256-verified
+  macOS/ARM64 binaries rather than Docker images.
+- The fixture job no longer runs the action through `uses: ./`: Docker container
+  actions cannot execute on macOS runners. It invokes `entrypoint.sh` directly
+  with the same argument vector `action.yml` builds, on Python 3.12 from
+  `actions/setup-python`. Consequences: the workflow is renamed `build` →
+  `test`, and the Docker image is no longer built in CI — `hadolint` still
+  lints the Dockerfile.
+
+### Fixed
+
+- README claims that did not match the action's verified behavior: `path`
+  takes a single path and the `skills/` walk rules, annotation and output
+  caveats for non-human `--format` values, the PyPI fallback that cannot
+  succeed, exit codes `1`/`2`, the spec's frontmatter fields, warnings not
+  blocking without `strict`, and Linux-only runner support. The first screen
+  gained a sharper value prop and a star CTA. `action.yml` input descriptions
+  were aligned to match.
+
 ## [1.0.1] — 2026-09-20
 
 ### Fixed

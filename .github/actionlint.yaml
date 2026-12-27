@@ -1,0 +1,6 @@
+# actionlint validates `runs-on` labels against GitHub's known label set.
+# This repo's CI runs on a repo-scoped self-hosted macOS runner, so its custom
+# label has to be declared here or actionlint reports [runner-label].
+self-hosted-runner:
+  labels:
+    - skillmd-action-ci
