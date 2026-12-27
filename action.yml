@@ -8,7 +8,7 @@ branding:
 
 inputs:
   path:
-    description: "Path(s) to lint — a SKILL.md file, a skill folder, or a folder containing skills/. Default: 'skills/'."
+    description: "One path to lint: a SKILL.md file, a skill folder, or a folder containing skills/. Globs and multi-path lists are not expanded. Default: 'skills/'."
     required: false
     default: "skills/"
   strict:
@@ -20,15 +20,15 @@ inputs:
     required: false
     default: "false"
   version:
-    description: "skillmd-lint version to install (e.g. '1.4.0'). Pin this in production to keep CI reproducible."
+    description: "skillmd-lint version to install (e.g. '1.4.0'). It must have a wheel asset on its GitHub release — skillmd-lint is not published on PyPI. Pin this in production to keep CI reproducible."
     required: false
     default: "1.4.0"
   extra-args:
-    description: "Extra args to pass through to skillmd-lint (e.g. '--format github --schema')."
+    description: "Extra args to pass through to skillmd-lint, split on whitespace (e.g. '--format github --schema'). Non-human --format values make the errors/warnings outputs report 0."
     required: false
     default: ""
   index-url:
-    description: "PEP 503 index URL for pip install. When set, takes precedence over the default GitHub release-wheel install."
+    description: "PEP 503 index URL for pip install. When set, takes precedence over the default GitHub release-wheel install. The index must host skillmd-lint."
     required: false
     default: ""
 
