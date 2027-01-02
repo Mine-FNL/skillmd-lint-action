@@ -6,6 +6,11 @@ All notable changes to `skillmd-lint-action` are recorded here.
 
 ### Changed
 
+- Default `version` input bumped to `1.5.0` to match the current
+  skillmd-lint release, which ships a wheel asset. The `action.yml` default
+  and description example, the `entrypoint.sh` fallback, the README input
+  table, example and list of versions with wheels, and the fixture job in
+  `test.yml` all follow. The README no longer claims v1.5.0 lacks a wheel.
 - CI runs on the repo-scoped self-hosted macOS runner (`self-hosted`, `macOS`,
   `ARM64`, `skillmd-action-ci`) instead of `ubuntu-latest`. `shellcheck`,
   `actionlint`, and `hadolint` now run from pinned, SHA-256-verified

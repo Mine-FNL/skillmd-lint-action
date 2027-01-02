@@ -50,7 +50,7 @@ jobs:
             --path="tests/fixtures/${{ matrix.fixture }}/SKILL.md" \
             --strict-input=false \
             --fail-on-warnings-input=false \
-            --version-input=1.4.0 \
+            --version-input=1.5.0 \
             --extra-args-input= \
             --index-url-input=
 

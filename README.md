@@ -80,13 +80,14 @@ Run `skillmd-lint --list-rules` for the full table.
 | `path`             | no       | `skills/` | **One** path to lint: a `SKILL.md` file, a skill folder, or a folder containing `skills/`. Globs and multi-path lists are not expanded. |
 | `strict`           | no       | `false`   | Treat warnings as errors (exit `1` on any warning). Must be exactly `true`. |
 | `fail-on-warnings` | no       | `false`   | Alias for `strict`; either input at `true` enables strict mode. |
-| `version`          | no       | `1.4.0`   | `skillmd-lint` version to install. It must have a wheel asset on its GitHub release (`1.1.0`, `1.1.2`, `1.3.0`, `1.4.0` today). **Pin this in production.** |
+| `version`          | no       | `1.5.0`   | `skillmd-lint` version to install. It must have a wheel asset on its GitHub release (`1.1.0`, `1.1.2`, `1.3.0`, `1.4.0`, `1.5.0` today). **Pin this in production.** |
 | `extra-args`       | no       | `""`      | Extra args passed through to `skillmd-lint`, split on whitespace (e.g. `"--format github --schema"`). Non-human `--format` values disable the outputs below. |
 | `index-url`        | no       | `""`      | PEP 503 index URL for `pip install`; takes precedence over the release wheel. The index must host `skillmd-lint`. |
 
 `skillmd-lint` is **not published on PyPI**, so the built-in PyPI fallback
-cannot succeed: a version without a release wheel (v1.5.0 today) fails the job
-unless your `index-url` serves it.
+cannot succeed: a version without a release wheel (an unreleased tag, or a
+release published without assets) fails the job unless your `index-url`
+serves it.
 
 ## Outputs
 
@@ -162,7 +163,7 @@ are unavailable in this mode.
       - uses: Mine-FNL/skillmd-lint-action@v1
         with:
           path: .
-          version: 1.4.0
+          version: 1.5.0
 ```
 
 ### Private index
